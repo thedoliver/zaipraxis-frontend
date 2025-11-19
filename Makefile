@@ -1,0 +1,2 @@
+up:
+	@ng serve -o
