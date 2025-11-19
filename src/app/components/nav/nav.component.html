@@ -2,7 +2,7 @@
   <mat-drawer #drawer class="sidenav" mode="side">
     <img src="https://helpdeskproject.s3.sa-east-1.amazonaws.com/img/side-image.svg" alt="logo">
     <mat-nav-list class="nav-list"> 
-        <a mat-list-item routerLink="/">
+        <a mat-list-item routerLink="home">
             <i class="material-icons">home</i>
             Home
         </a>
@@ -25,6 +25,7 @@
     <button class="menu mat-elevation-z8" (click)="drawer.toggle()" mat-icon-button>
       <mat-icon>menu</mat-icon>
     </button>
+    <router-outlet></router-outlet>
   </div>
 
 </mat-drawer-container>
