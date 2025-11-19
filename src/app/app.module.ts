@@ -22,6 +22,7 @@ import { MatCardModule } from '@angular/material/card';
 import { HomeComponent } from './components/home/home.component';
 import { HeaderComponent } from './components/header/header.component';
 import { ConsultorListComponent } from './components/consultor/consultor-list/consultor-list.component';
+import { ConsultorCreateComponent } from './components/consultor/consultor-create/consultor-create.component';
 
 
 @NgModule({
@@ -30,7 +31,8 @@ import { ConsultorListComponent } from './components/consultor/consultor-list/co
     NavComponent,
     HomeComponent,
     HeaderComponent,
-    ConsultorListComponent
+    ConsultorListComponent,
+    ConsultorCreateComponent
   ],
   imports: [
     BrowserModule,
