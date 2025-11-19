@@ -1,1 +1,65 @@
-<p>consultor-create works!</p>
+<div class="container mat-elevation-z8">
+    <form action="">
+        <h1 class="fullWidth">Cadastrar Consultor</h1>
+        <img class="fullWidth" src="https://helpdeskproject.s3.sa-east-1.amazonaws.com/img/tecnico-create.svg" alt="Help Desk Dicas de um Dev">
+        <section class="section">
+            <mat-form-field class="fullWidth">
+                <mat-label>Perfis</mat-label>
+                    <mat-select
+                    formControlName="perfis"
+                    multiple                    
+                    > <!-- (selectionChange)="addPerfil($event)" -->
+                        <mat-option [value]="0">ADMIN</mat-option>
+                        <mat-option [value]="1">CLIENTE</mat-option>
+                        <mat-option [value]="2">TECNICO</mat-option>
+                    </mat-select>
+            </mat-form-field>
+        </section>
+        <mat-form-field class="fullWidth"> 
+            <mat-label>Nome:</mat-label>
+                <input 
+                    id="nome"
+                    formControlName="nome" 
+                    matInput placeholder="Denis Machado" value=""
+                    maxlength="50"
+                    required
+                >                
+        </mat-form-field>
+            <mat-form-field class="fullWidth"> 
+            <mat-label>Email:</mat-label>
+            <input
+                        id="email"
+                        formControlName="email" 
+                        matInput placeholder="email@example.com" value=""
+                        required
+                        >
+        </mat-form-field>
+          
+        <mat-form-field class="fullWidth"> 
+            <mat-label>Telefone:</mat-label>
+                <input
+                id="telefone"
+                formControlName="telefone" 
+                matInput value=""
+                required
+                >    
+                </mat-form-field>
+
+        <mat-form-field class="fullWidth"> 
+            <mat-label>Especialização:</mat-label>
+            <input
+                id="telefone"
+                formControlName="telefone" 
+                matInput value=""
+                required
+            > 
+        </mat-form-field>
+        <section>
+            <div class="button-row">
+                <button [disabled]="" class="fullWidth mat-elevation-z4" mat-flat-button>Cadastrar</button>
+            </div>
+        </section>
+    </form>
+    <button routerLink="../" class="fullWidth mat-elevation-z4" mat-stroked-button>Cancelar</button>
+    <p class="fullWidth">  by Denis Machado</p>
+</div>
