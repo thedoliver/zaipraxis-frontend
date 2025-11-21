@@ -4,9 +4,9 @@
 
     <mat-form-field >
       <mat-label>Filter</mat-label>
-      <input matInput (keyup)="null" placeholder="Ex. ium" #input>
+      <input matInput (keyup)="applyFilter($event)" placeholder="Ex. ium" #input>
     </mat-form-field>
-    
+
   <button routerLink="create" class="mat-elevation-z8" mat-stroked-button color="primary">Novo Consultor</button>
      
   
