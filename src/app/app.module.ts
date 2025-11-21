@@ -23,7 +23,11 @@ import { HomeComponent } from './components/home/home.component';
 import { HeaderComponent } from './components/header/header.component';
 import { ConsultorListComponent } from './components/consultor/consultor-list/consultor-list.component';
 import { ConsultorCreateComponent } from './components/consultor/consultor-create/consultor-create.component';
+import { environment } from '../environments/environment';
 
+import { provideFirebaseApp, initializeApp } from '@angular/fire/app';
+import { provideFirestore, getFirestore } from '@angular/fire/firestore';
+import { LoginComponent } from './components/login/login.component';
 
 @NgModule({
   declarations: [
@@ -32,7 +36,8 @@ import { ConsultorCreateComponent } from './components/consultor/consultor-creat
     HomeComponent,
     HeaderComponent,
     ConsultorListComponent,
-    ConsultorCreateComponent
+    ConsultorCreateComponent,
+    LoginComponent
   ],
   imports: [
     BrowserModule,
@@ -50,9 +55,11 @@ import { ConsultorCreateComponent } from './components/consultor/consultor-creat
     MatTableModule,
     MatIconModule,
     MatListModule,
-    MatCardModule
+    MatCardModule,
+    
   ],
-  providers: [],
+  providers: [provideFirebaseApp(() => initializeApp(environment.firebaseConfig)),
+    provideFirestore(() => getFirestore())],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
