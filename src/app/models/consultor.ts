@@ -1,8 +1,11 @@
 export interface Consultor {
-    id?: any;
+    id?: string;
     nome: string;
     email: string;
     telefone: string
     areaEspecializacao: string;
-    dataCadastro: any;
+    dataCadastro?: any;
+    firebaseId?: string;
+    
+    
 }
