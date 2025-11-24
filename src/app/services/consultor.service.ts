@@ -26,7 +26,7 @@ export class ConsultorService {
     return collectionData(consultoresQuery, { idField: 'id' }) as Observable<Consultor[]>;
   }
 
-  addUser( consultor: Consultor ){
+  create( consultor: Consultor ){
     const consultoresCol = collection(this.firestore, 'consultores');
     return addDoc(consultoresCol, consultor);
   }

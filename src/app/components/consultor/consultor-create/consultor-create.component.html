@@ -1,20 +1,8 @@
 <div class="container mat-elevation-z8">
-    <form action="">
+    <form action="" class="form" [formGroup]="camposForm" (ngSubmit)="cadastrar()">
         <h1 class="fullWidth">Cadastrar Consultor</h1>
         <img class="fullWidth" src="https://helpdeskproject.s3.sa-east-1.amazonaws.com/img/tecnico-create.svg" alt="Help Desk Dicas de um Dev">
-        <section class="section">
-            <mat-form-field class="fullWidth">
-                <mat-label>Perfis</mat-label>
-                    <mat-select
-                    formControlName="perfis"
-                    multiple                    
-                    > <!-- (selectionChange)="addPerfil($event)" -->
-                        <mat-option [value]="0">ADMIN</mat-option>
-                        <mat-option [value]="1">CLIENTE</mat-option>
-                        <mat-option [value]="2">TECNICO</mat-option>
-                    </mat-select>
-            </mat-form-field>
-        </section>
+
         <mat-form-field class="fullWidth"> 
             <mat-label>Nome:</mat-label>
                 <input 
@@ -56,7 +44,7 @@
         </mat-form-field>
         <section>
             <div class="button-row">
-                <button [disabled]="" class="fullWidth mat-elevation-z4" mat-flat-button>Cadastrar</button>
+                <button [disabled]="camposForm.invalid" class="fullWidth mat-elevation-z4" mat-flat-button>Cadastrar</button>
             </div>
         </section>
     </form>
