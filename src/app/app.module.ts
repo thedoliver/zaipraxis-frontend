@@ -42,6 +42,9 @@ import { provideNativeDateAdapter } from '@angular/material/core';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ConsultorUpdateComponent } from './components/consultor/consultor-update/consultor-update.component';
 import { ConsultorDeleteComponent } from './components/consultor/consultor-delete/consultor-delete.component';
+import { getAuth, provideAuth } from '@angular/fire/auth';
+import { SignupComponent } from './components/signup/signup.component';
+import { ForgotPasswordComponent } from './components/forgot-password/forgot-password.component';
 
 @NgModule({
   declarations: [
@@ -53,7 +56,9 @@ import { ConsultorDeleteComponent } from './components/consultor/consultor-delet
     ConsultorCreateComponent,
     LoginComponent,
     ConsultorUpdateComponent,
-    ConsultorDeleteComponent
+    ConsultorDeleteComponent,
+    SignupComponent,
+    ForgotPasswordComponent
   ],
   imports: [
     BrowserModule,
@@ -85,9 +90,11 @@ import { ConsultorDeleteComponent } from './components/consultor/consultor-delet
     
   ],
   providers: [provideFirebaseApp(() => initializeApp(environment.firebaseConfig)),
-    provideFirestore(() => getFirestore()),
+    provideFirestore(() => getFirestore()), 
+    provideAuth(() => getAuth()),
     provideNgxMask(),
-    provideNativeDateAdapter()],
+    provideNativeDateAdapter(),
+],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
