@@ -25,7 +25,7 @@ export class ConsultorCreateComponent implements OnInit {
       nome:['', [Validators.required]],
       email:['', [Validators.required]],
       telefone:['', [Validators.required]],
-      especializacao:['', [Validators.required]]
+      areaEspecializacao:['', [Validators.required]]
     });
   }
 

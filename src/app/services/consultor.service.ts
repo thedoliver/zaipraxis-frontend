@@ -28,7 +28,8 @@ export class ConsultorService {
 
   create( consultor: Consultor ){
     const consultoresCol = collection(this.firestore, 'consultores');
-    return addDoc(consultoresCol, consultor);
+    const { id, ...payload } = consultor;
+    return addDoc(consultoresCol, payload);
   }
 
   update(consultorId: string, consultor: Consultor){
