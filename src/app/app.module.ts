@@ -5,6 +5,9 @@ import { ToastrModule } from 'ngx-toastr';
 import { NgxMaskDirective, provideNgxMask } from 'ngx-mask';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
+import { HttpClientModule } from '@angular/common/http';
+
+
 import { AppRoutingModule } from './app-routing.module';
 
 // Angular Material
@@ -69,6 +72,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
     MatIconModule,
     MatListModule,
     MatCardModule,
+    HttpClientModule,
     ToastrModule.forRoot({
       timeOut: 4000,
       closeButton: true,
