@@ -26,14 +26,16 @@ export class ConsultorListComponent implements AfterViewInit, OnInit {
   }
 
   getListConsultor(): void {
-  this.consultorService.getAllConsultors()
-    .subscribe((consultores: Consultor[]) => {
-      this.ELEMENT_DATA = consultores;
-      this.dataSource = new MatTableDataSource<Consultor>(consultores);
-      this.dataSource.paginator = this.paginator;
-      console.log('lista de usuários', consultores);
-    });
-}
+    this.consultorService.findAll()
+      .subscribe((consultores: Consultor[]) => {
+        this.ELEMENT_DATA = consultores;
+        this.dataSource.data = consultores;
+
+        if (this.paginator) {
+          this.dataSource.paginator = this.paginator;
+        }
+      });
+  }
 
 
   applyFilter(event: Event) {
