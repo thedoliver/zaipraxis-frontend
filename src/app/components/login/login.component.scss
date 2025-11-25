@@ -1,0 +1,64 @@
+.container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eef2f7;
+  padding: 1rem;
+}
+
+.form {
+  width: 100%;
+  max-width: 380px;
+  margin: auto;
+  background-color: #fff;
+  padding: 2.5rem 2rem;
+  border-radius: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+h1 {
+  width: 100%;
+  text-align: center;
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #1f2a44;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.primary-btn {
+  margin-top: 0.5rem;
+}
+
+.google-btn {
+  background: #fff;
+}
+
+.signup-section {
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: #1f2a44;
+  font-weight: 500;
+}
+
+.link-button {
+  background: transparent;
+  border: none;
+  color: #1976d2;
+  cursor: pointer;
+  padding: 0;
+  font-weight: 600;
+}
+
+.link-button:hover {
+  text-decoration: underline;
+}
