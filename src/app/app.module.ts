@@ -40,6 +40,8 @@ import { provideFirestore, getFirestore } from '@angular/fire/firestore';
 import { provideNativeDateAdapter } from '@angular/material/core';
 
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { ConsultorUpdateComponent } from './components/consultor/consultor-update/consultor-update.component';
+import { ConsultorDeleteComponent } from './components/consultor/consultor-delete/consultor-delete.component';
 
 @NgModule({
   declarations: [
@@ -49,7 +51,9 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
     HeaderComponent,
     ConsultorListComponent,
     ConsultorCreateComponent,
-    LoginComponent
+    LoginComponent,
+    ConsultorUpdateComponent,
+    ConsultorDeleteComponent
   ],
   imports: [
     BrowserModule,
