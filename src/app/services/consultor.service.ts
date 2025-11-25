@@ -2,6 +2,8 @@ import { Injectable } from '@angular/core';
 import { Consultor } from '../models/consultor';
 import { Observable } from 'rxjs';
 import { Firestore, collection, collectionData, query, orderBy, addDoc, doc, updateDoc, deleteDoc } from '@angular/fire/firestore';
+import { HttpClient } from '@angular/common/http';
+import { API_CONFIG } from '../config/api.config';
 
 
 @Injectable({
@@ -18,28 +20,31 @@ export class ConsultorService {
     areaEspecializacao: 'Sustentabilidade'
   }
 
-  constructor(private firestore: Firestore ) { }
+  constructor(private firestore: Firestore, 
+    private http: HttpClient) { }
 
-  getAllConsultors(): Observable<Consultor[]> {
-    const consultoresCol = collection(this.firestore, 'consultores');
-    const consultoresQuery = query(consultoresCol, orderBy('nome'));
-    return collectionData(consultoresQuery, { idField: 'id' }) as Observable<Consultor[]>;
+  findById(id: string): Observable<Consultor>{
+    return this.http.get<Consultor>(`${API_CONFIG.baseUrl}/consultores/${id}`);
   }
 
-  create( consultor: Consultor ){
-    const consultoresCol = collection(this.firestore, 'consultores');
-    const { id, ...payload } = consultor;
-    return addDoc(consultoresCol, payload);
+  findAll(): Observable<Consultor[]>{
+      return this.http.get<Consultor[]>(`${API_CONFIG.baseUrl}/consultores`);
   }
 
-  update(consultorId: string, consultor: Consultor){
-    const consultorDoc = doc(this.firestore, 'consultores', consultorId);
-    return updateDoc(consultorDoc, consultor as any);
+  create(consultor: Consultor): Observable<Consultor>{
+      return this.http.post<Consultor>(`${API_CONFIG.baseUrl}/consultores`, consultor);
   }
 
-  deleteUser(consultorId: string){
-    const consultorDoc = doc(this.firestore, 'consultores', consultorId);
-    return deleteDoc(consultorDoc);
+  update(consultor: Consultor): Observable<Consultor>{
+    return this.http.put<Consultor>(`${API_CONFIG.baseUrl}/consultores/${consultor.id}`, consultor);
   }
+
+  delete(id: any): Observable<Consultor>{
+      return this.http.delete<Consultor>(`${API_CONFIG.baseUrl}/consultores/${id}`);
+    }
+
+  
+
+
 
 }
