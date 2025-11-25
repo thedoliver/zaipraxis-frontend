@@ -43,23 +43,25 @@ export class ConsultorCreateComponent implements OnInit {
     const formConsultor = this.camposForm.value as Consultor;
 
     this.consultorService.create(formConsultor)
-      .then((response) => {
-        this.toastr.success('Cadastrado com sucesso');
-        this.voltar();
-      })
-      .catch((err) => {
-        const payload = err?.error;
+      .subscribe({
+        next: () => {
+          this.toastr.success('Cadastrado com sucesso');
+          this.voltar();
+        },
+        error: (err) => {
+          const payload = err?.error;
 
-        if (payload?.message) {
-          this.toastr.error(payload.message);
-          return;
+          if (payload?.message) {
+            this.toastr.error(payload.message);
+            return;
+          }
+          this.toastr.error('Erro ao cadastrar consultor');
         }
-        this.toastr.error('error ao cadastrar consultor');
       });
   }
 
   voltar() {
-    this.router.navigate(['/consultores']); // ou this.router.navigate(['../'], { relativeTo: this.route });
+    this.router.navigate(['/consultores']);
   }
 
 }
